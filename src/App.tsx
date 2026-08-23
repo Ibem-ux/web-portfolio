@@ -1,7 +1,10 @@
+import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
 import { PreferencesProvider, usePreferences } from "./context/PreferencesContext";
+import { ambientAudio } from "./audio/ambientAudio";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
+import { TavernKeeper } from "./components/TavernKeeper";
 import { Hero } from "./components/sections/Hero";
 import { About } from "./components/sections/About";
 import { Projects } from "./components/sections/Projects";
@@ -9,7 +12,19 @@ import { Skills } from "./components/sections/Skills";
 import { Contact } from "./components/sections/Contact";
 
 function AppShell() {
-  const { motion } = usePreferences();
+  const { motion, sound } = usePreferences();
+
+  useEffect(() => {
+    if (sound === "on") {
+      void ambientAudio.start();
+    } else {
+      ambientAudio.stop();
+    }
+  }, [sound]);
+
+  useEffect(() => {
+    return () => ambientAudio.stop();
+  }, []);
 
   return (
     <MotionConfig reducedMotion={motion === "reduced" ? "always" : "never"}>
@@ -29,6 +44,7 @@ function AppShell() {
         </main>
 
         <SiteFooter />
+        <TavernKeeper />
       </div>
     </MotionConfig>
   );

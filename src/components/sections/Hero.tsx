@@ -1,4 +1,5 @@
 import { bio } from "../../data/portfolio";
+import { DustMotes } from "../ambient/DustMotes";
 import { Reveal } from "../Reveal";
 import { linkButtonClass } from "../linkButton";
 
@@ -7,9 +8,11 @@ export function Hero() {
     <section
       id="home"
       aria-labelledby="home-title"
-      className="scroll-mt-24 px-6 py-24 text-center sm:py-32"
+      className="relative scroll-mt-24 overflow-hidden px-6 py-24 sm:py-32"
     >
-      <Reveal className="mx-auto max-w-2xl">
+      <div aria-hidden="true" className="candle-halo flicker" />
+      <DustMotes />
+      <Reveal className="relative mx-auto max-w-2xl text-center">
         <p className="font-display text-xs tracking-[0.35em] text-candle-600 uppercase sm:text-sm">
           Full-stack developer
         </p>
