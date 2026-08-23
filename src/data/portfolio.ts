@@ -135,6 +135,12 @@ export const skillGroups: SkillGroup[] = [
 
 export const contactChannels: ContactChannel[] = [
   {
+    id: "email",
+    label: "Email",
+    handle: "mananti4444@gmail.com",
+    href: "mailto:mananti4444@gmail.com",
+  },
+  {
     id: "github",
     label: "GitHub",
     handle: "@Ibem-ux",

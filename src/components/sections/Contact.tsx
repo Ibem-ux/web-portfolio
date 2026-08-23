@@ -14,7 +14,7 @@ export function Contact() {
           id="contact-title"
           kicker="Send word"
           title="Contact"
-          intro="The fastest route is GitHub — more channels are being prepared."
+          intro="Pick a door — both are always open."
         />
         <div className="mx-auto mt-10 max-w-xl">
           <ul className="flex flex-col gap-3">
@@ -36,7 +36,7 @@ export function Contact() {
             ))}
           </ul>
           <p className="mt-6 text-center text-sm text-ink-500 italic">
-            Email and LinkedIn will join the roster soon.
+            LinkedIn will join the roster soon.
           </p>
         </div>
       </Reveal>
