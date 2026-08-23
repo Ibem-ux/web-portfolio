@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", "Georgia", serif;
+  --font-body: "EB Garamond", "Georgia", serif;
+
+  /* Parchment */
+  --color-parchment-50: #faf6ec;
+  --color-parchment-100: #f3ecda;
+  --color-parchment-200: #e9dcc0;
+  --color-parchment-300: #dbc89f;
+
+  /* Ink */
+  --color-ink-900: #221a10;
+  --color-ink-700: #463723;
+  --color-ink-500: #6b5840;
+
+  /* Candlelight */
+  --color-candle-300: #f2c879;
+  --color-candle-400: #e5a94a;
+  --color-candle-500: #cf8d2c;
+  --color-candle-600: #a96c1c;
+
+  /* Brass */
+  --color-brass-400: #c9a227;
+  --color-brass-600: #8c6b1c;
+
+  /* Wood & Stone */
+  --color-oak-700: #5d4128;
+  --color-oak-800: #45301c;
+  --color-oak-900: #2f2011;
+  --color-stone-200: #d8d2c4;
+  --color-stone-400: #a49c8a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-parchment-100);
+  color: var(--color-ink-900);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-candle-300);
+  color: var(--color-ink-900);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-candle-600);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -48px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background-color: var(--color-oak-900);
+  color: var(--color-parchment-50);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  transition: top 150ms ease-in-out;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
